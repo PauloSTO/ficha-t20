@@ -90,6 +90,43 @@ não podem entrar no `.rpk`. Material de trabalho dentro de `plugin/` vai em pas
 
 ## Git
 
-- Repositório pessoal no GitHub. Commits pequenos, com mensagens em português.
-- `.gitignore` deve conter `output/`.
-- Publique o `.rpk` nas Releases do GitHub, e não no repositório.
+- Repositório pessoal no GitHub. Commits pequenos, **um assunto por commit**: se a mudança mistura tipos (ex.: funcionalidade +
+  documentação), faça commits separados com `git add <caminhos>`.
+- `.gitignore` deve conter `output/`. Publique o `.rpk` nas Releases do GitHub, e não no repositório.
+- Antes de commitar, rode `git status` e confira que nada de `output/` ou `.rpk` foi incluído.
+- Commit e push só quando o Paulo pedir.
+
+### Mensagens de commit
+
+Convenção: https://dev.to/ishanmakadia/git-commit-message-convention-that-you-can-follow-1709
+
+```
+<tipo>(<escopo>): <assunto>
+```
+
+- **Tipo** (em inglês, sempre minúsculo):
+  - `feat` — funcionalidade nova na ficha (aba, campo, cálculo, botão de rolagem)
+  - `fix` — correção de bug
+  - `docs` — só documentação (`docs/`, `README.md`, `CLAUDE.md`)
+  - `refactor` — muda o código sem mudar comportamento (renomear, reorganizar)
+  - `style` — só visual/formatação (cores, posições, fontes, indentação)
+  - `perf` — desempenho
+  - `test` — testes
+  - `build` — empacotamento e versão (`module.xml`, SDK, `rdk`)
+  - `chore` — manutenção que o jogador não vê (`.gitignore`, `.claude/`, BMAD)
+- **Escopo** (opcional, um substantivo): a parte afetada. Use os nomes das abas ou áreas, por exemplo
+  `ficha`, `principal`, `pericias`, `poderes`, `magias`, `equipamento`, `anotacoes`, `plugin`, `referencia`, `bmad`.
+- **Assunto** em **português**, no **imperativo** ("adicione", "corrija", "remova" — não "adicionado" nem "adiciona"),
+  começando com **minúscula**, **sem ponto final**, de preferência com até 72 caracteres.
+- Se precisar explicar o porquê, deixe uma linha em branco e escreva um corpo curto em português.
+
+Exemplos:
+
+```
+feat(pericias): adicione cálculo de bônus de treinamento por nível
+fix(principal): corrija Defesa quando o campo de armadura está vazio
+docs(referencia): documente o uso de dataScopeBox
+style(magias): alinhe os campos do painel de detalhes
+build: suba a versão para 0.2.0
+chore: ignore arquivos temporários do editor
+```
