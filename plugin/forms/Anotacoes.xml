@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aba "Anotações": texto livre. Também testa o carregamento de uma segunda aba via <import>. -->
+<form name="frmAnotacoes" align="client" theme="dark">
+    <textEditor align="client" margins="{left=10, top=10, right=10, bottom=10}" field="anotacoes"/>
+</form>

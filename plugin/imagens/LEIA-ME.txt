@@ -1,0 +1,2 @@
+Imagens usadas pela ficha (fundos das abas, botões, ícones).
+Referencie no .lfm/.xml com caminho a partir da raiz do plugin, por exemplo: src="/imagens/fundo-principal.png"

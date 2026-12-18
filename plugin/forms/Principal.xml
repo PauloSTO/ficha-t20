@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aba "Principal" — versão mínima de teste ("hello sheet").
+     Serve para validar o ciclo inteiro: compilar, instalar, salvar dados, calcular campo e rolar dado no chat.
+     Os nomes de campo aqui são provisórios; a convenção definitiva sai da arquitetura (BMAD). -->
+<form name="frmPrincipal" align="client" theme="dark">
+    <scrollBox align="client">
+        <layout left="10" top="10" width="620" height="260">
+
+            <label left="0" top="0" width="160" height="25" text="Personagem"/>
+            <edit left="160" top="0" width="300" height="25" field="nome"/>
+
+            <label left="0" top="35" width="160" height="25" text="Jogador"/>
+            <edit left="160" top="35" width="300" height="25" field="jogador"/>
+
+            <label left="0" top="70" width="160" height="25" text="Nível"/>
+            <edit left="160" top="70" width="60" height="25" field="nivel" type="number" min="1" max="20" horzTextAlign="center"/>
+
+            <label left="0" top="105" width="160" height="25" text="Metade do nível"/>
+            <label left="160" top="105" width="60" height="25" field="meioNivel" horzTextAlign="center"/>
+
+            <!-- Campo calculado: recalcula sempre que "nivel" mudar. -->
+            <dataLink field="nivel">
+                <event name="onChange">
+                    <![CDATA[
+                    if sheet == nil then return end
+                    sheet.meioNivel = math.floor((tonumber(sheet.nivel) or 0) / 2)
+                    ]]>
+                </event>
+            </dataLink>
+
+            <!-- Teste de rolagem no chat da mesa. -->
+            <button left="0" top="150" width="300" height="30" text="Rolar 1d20 + metade do nível">
+                <event name="onClick">
+                    <![CDATA[
+                    if sheet == nil then return end
+
+                    local mesa = Firecast.getMesaDe(sheet)
+                    if mesa == nil then
+                        Dialogs.showMessage("Abra a ficha dentro de uma mesa para rolar dados.")
+                        return
+                    end
+
+                    local rolagem = Firecast.interpretarRolagem("1d20+" .. (tonumber(sheet.meioNivel) or 0))
+                    mesa.activeChat:rolarDados(rolagem, "Teste de " .. (sheet.nome or "personagem"))
+                    ]]>
+                </event>
+            </button>
+
+        </layout>
+    </scrollBox>
+</form>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module sdkVersion="3.7b">
+    <!-- O "id" identifica o plugin globalmente e NUNCA deve mudar depois que existirem fichas salvas.
+         Precisa ser igual ao dataType do formulário principal (forms/Main.lfm). -->
+    <id>Paulo.FichaT20</id>
+    <!-- Incremente a cada versão lançada. -->
+    <version>0.1.0</version>
+    <info lang="pt-BR">
+        <name>Ficha T20 (Paulo)</name>
+        <description>Ficha de personagem para o sistema Tormenta 20.</description>
+        <author>Paulo</author>
+        <site/>
+    </info>
+</module>

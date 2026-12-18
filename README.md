@@ -7,8 +7,8 @@ Plugin de ficha de personagem do sistema **Tormenta 20** para o **RRPG Firecast*
 ## Como compilar
 
 1. Instale o [Firecast SDK 3.7b (RDK)](https://firecast.app/para-programadores/).
-2. Na pasta do projeto, rode:
-   - `rdk c` para compilar (gera `output/<nome>.rpk`)
+2. Dentro da pasta `plugin/`, rode:
+   - `rdk c` para compilar (gera `plugin/output/<nome>.rpk`)
    - `rdk i` para compilar e instalar direto no Firecast
 
 ## Créditos

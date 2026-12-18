@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Formulário raiz da ficha. dataType precisa ser IGUAL ao <id> do module.xml. -->
+<form name="frmFichaT20" formType="sheetTemplate" dataType="Paulo.FichaT20" title="Ficha T20 (Paulo)" align="client" theme="dark">
+    <tabControl align="client">
+        <tab title="Principal">
+            <import file="Principal.xml"/>
+        </tab>
+        <tab title="Anotações">
+            <import file="Anotacoes.xml"/>
+        </tab>
+    </tabControl>
+</form>
