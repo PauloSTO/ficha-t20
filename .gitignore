@@ -1,0 +1,14 @@
+# Saída do RDK (o .rpk vai para as Releases do GitHub)
+output/
+*.rpk
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
+
+# Sistema operacional / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.bak
+*~
